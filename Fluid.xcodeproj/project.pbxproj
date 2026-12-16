@@ -889,7 +889,7 @@
 				7CE006BB2E80EBE600DDCCD6 /* XCRemoteSwiftPackageReference "AppUpdater" */,
 				4F1300000000000000000003 /* XCRemoteSwiftPackageReference "hummingbird" */,
 				7C3697872ED70F9C005874CE /* XCRemoteSwiftPackageReference "DynamicNotchKit" */,
-				7C9A71002F58B00000FB7CAF /* XCRemoteSwiftPackageReference "transcribe-cpp-swift" */,
+				7C9A71002F58B00000FB7CAF /* XCLocalSwiftPackageReference "transcribe-cpp-swift" */,
 				7C5AF1492F15041600DE21B0 /* XCRemoteSwiftPackageReference "mediaremote-adapter" */,
 				2E9B00000000000000000003 /* XCRemoteSwiftPackageReference "zeppelin-embed" */,
 			);
@@ -1679,6 +1679,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Vendor/WebRTCAudioProcessing;
 		};
+		7C9A71002F58B00000FB7CAF /* XCLocalSwiftPackageReference "transcribe-cpp-swift" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Vendor/transcribe-cpp-swift;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -1712,14 +1716,6 @@
 			requirement = {
 				kind = exactVersion;
 				version = 0.4.1;
-			};
-		};
-		7C9A71002F58B00000FB7CAF /* XCRemoteSwiftPackageReference "transcribe-cpp-swift" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/altic-dev/transcribe-cpp-swift.git";
-			requirement = {
-				kind = exactVersion;
-				version = 0.1.2;
 			};
 		};
 		7CE006BB2E80EBE600DDCCD6 /* XCRemoteSwiftPackageReference "AppUpdater" */ = {
@@ -1783,7 +1779,7 @@
 		};
 		7C9A71012F58B00000FB7CAF /* TranscribeCpp */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 7C9A71002F58B00000FB7CAF /* XCRemoteSwiftPackageReference "transcribe-cpp-swift" */;
+			package = 7C9A71002F58B00000FB7CAF /* XCLocalSwiftPackageReference "transcribe-cpp-swift" */;
 			productName = TranscribeCpp;
 		};
 		4F1300000000000000000004 /* Hummingbird */ = {
