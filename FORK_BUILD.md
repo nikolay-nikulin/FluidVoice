@@ -49,17 +49,24 @@ When asked to update the fork to the latest upstream and build:
    - Verify `Sources/Fluid/Services/CustomSpeechModels/CustomSpeechModelInspector.swift` uses `try model.capabilities`.
    - Push updated branch: `git push origin feat/transcribe-cpp-0.6`.
 
-## Building
+## Building (Signed Local Build)
+
+The `chore/fork-release-build` branch is **not** needed for signed local builds and should **not** be merged (it hardcodes another developer's `DEVELOPMENT_TEAM` and `dev.spikeweb.FluidVoice` bundle ID).
+
+### One-Time Signing Setup (Free Personal Team)
+
+1. Open **Xcode → Settings → Accounts** and sign in with any Apple Account (no paid Apple Developer membership required).
+2. Click **Manage Certificates…** → `+` → **Apple Development**.
+3. If you have multiple teams in Keychain, export `FLUIDVOICE_DEVELOPMENT_TEAM=<10-char-Team-ID>`.
+
+### Build Command
 
 Run from the root of the `feat/transcribe-cpp-0.6` worktree:
 
-- **Unsigned local build** (no Apple account required; macOS may re-prompt for Accessibility / Screen Recording / Microphone permissions after rebuilds):
-  ```bash
-  ./build.sh unsigned
-  ```
-- **Signed local build** (recommended; works with a free Personal Team Apple Account in Xcode → Settings → Accounts → Manage Certificates → Apple Development):
-  ```bash
-  ./build.sh
-  ```
+```bash
+./build.sh
+```
 
-The built app is placed in `DerivedData/Build/Products/Debug/FluidVoice Debug.app` (or the path specified by `FLUIDVOICE_DERIVED_DATA_PATH`).
+`build.sh` automatically detects your `Apple Development` certificate and team, builds `DerivedData/Build/Products/Debug/FluidVoice Debug.app`, and re-signs `CTranscribe.framework` so macOS preserves Accessibility, Microphone, and Screen Recording permissions across rebuilds.
+
+*(Fallback without signing, if no certificate is available: `./build.sh unsigned`.)*
