@@ -22,6 +22,10 @@ struct SettingsBackupPayload: Codable, Equatable {
     let selectedWhisperLanguageCode: String?
     let selectedCohereLanguage: SettingsStore.CohereLanguage
     var selectedCohereV2Language: SettingsStore.CohereV2Language? = nil
+    /// A missing list means automatic only when marked. Older backups omitted both fields.
+    var cohereV2FastModeAutomatic: Bool? = nil
+    // swiftlint:disable:next discouraged_optional_collection
+    var cohereV2FastModeModelIDs: [String]? = nil
     let selectedNemotronLanguage: SettingsStore.NemotronLanguage?
     let selectedAppleSpeechLocaleIdentifier: String?
     /// Stable final-meeting backend ID. Optional so backups from before backend selection decode.
